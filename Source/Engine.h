@@ -15,7 +15,7 @@ struct Engine {
     float p[NumP]={}, sr=48000, lfoPh=0, noiseBp=0, noiseLp=0, f1[2]={}, f2[2]={};
     unsigned seed=1;
     struct Voice { int note=-1; bool held=false; float amp=0; float ph[3]={}, sub=0, fifth=0, hi=0, mod=0; } v[8];
-    int next=0; AbyssLine echo[2], comb[2][4], all[2][2];
+    double beat=0; int next=0; AbyssLine echo[2], comb[2][4], all[2][2];
 
     void prepare(double rate){ sr=(float)rate; reset(); }
     void reset(){ for(auto&x:v)x={}; lfoPh=noiseBp=noiseLp=0; f1[0]=f1[1]=f2[0]=f2[1]=0;
