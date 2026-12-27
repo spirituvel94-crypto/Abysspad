@@ -5,7 +5,7 @@
 
 enum P { Texture,Drone,Detune,Noise,Shimmer,Motion,Speed,Cutoff,Reso,Attack,Release,Grit,Echo,Space,Width,Volume,NumP };
 
-struct Line { std::vector<float> d; size_t i=0; float z=0;
+struct AbyssLine { std::vector<float> d; size_t i=0; float z=0;
     void size(float n){ d.assign((size_t)n+1,0.f); i=0; z=0; }
     float read() const { return d[i]; }
     void write(float x){ d[i]=x; i=(i+1)%d.size(); } };
@@ -15,7 +15,7 @@ struct Engine {
     float p[NumP]={}, sr=48000, lfoPh=0, noiseBp=0, noiseLp=0, f1[2]={}, f2[2]={};
     unsigned seed=1;
     struct Voice { int note=-1; bool held=false; float amp=0; float ph[3]={}, sub=0, fifth=0, hi=0, mod=0; } v[8];
-    int next=0; Line echo[2], comb[2][4], all[2][2];
+    int next=0; AbyssLine echo[2], comb[2][4], all[2][2];
 
     void prepare(double rate){ sr=(float)rate; reset(); }
     void reset(){ for(auto&x:v)x={}; lfoPh=noiseBp=noiseLp=0; f1[0]=f1[1]=f2[0]=f2[1]=0;
